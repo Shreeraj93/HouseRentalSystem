@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking | HouseRent{% endblock %}
+
+{% block content %}
+<section class="form-wrapper section-panel">
+    <h2 class="section-heading">Book Your House</h2>
+    <form method="POST" action="{{ url_for('booking') }}">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Phone</label>
+        <input type="tel" name="phone" placeholder="Enter your phone number" required>
+
+        <label>House Type</label>
+        <select name="house_type" required>
+            <option value="">Select House Type</option>
+            <option value="1bhk">1 BHK</option>
+            <option value="2bhk">2 BHK</option>
+            <option value="3bhk">3 BHK</option>
+        </select>
+
+        <label>Select House</label>
+        <select name="location" required>
+            <option value="">Select House</option>
+            {% for house in houses %}
+            <option value="{{ house['name'] }}" {% if selected_house == house['name'] %}selected{% endif %}>
+                {{ house['name'] }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Payment Method</label>
+        <select name="payment" id="payment-method" required>
+            <option value="">Select Payment</option>
+            <option value="online">Online Payment</option>
+            <option value="cash">Cash Payment</option>
+        </select>
+
+        <div class="qr-section hidden" id="qr-section">
+            <h3>Scan to pay online</h3>
+            <p>Use your UPI or banking app to scan the QR code below and complete payment.</p>
+            <img src="{{ url_for('static', filename='img/payment_qr.svg') }}" alt="Online payment QR code" width="220" height="220">
+            <p class="qr-note">After scanning, press "Book Now" to complete your booking.</p>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Book Now</button>
+            <a href="{{ url_for('houses') }}" class="btn btn-secondary">Browse Houses</a>
+        </div>
+    </form>
+
+    <script>
+        const paymentSelect = document.getElementById('payment-method');
+        const qrSection = document.getElementById('qr-section');
+
+        function updateQrDisplay() {
+            qrSection.classList.toggle('hidden', paymentSelect.value !== 'online');
+        }
+
+        paymentSelect.addEventListener('change', updateQrDisplay);
+        updateQrDisplay();
+    </script>
+</section>
+{% endblock %}

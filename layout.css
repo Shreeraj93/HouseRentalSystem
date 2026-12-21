@@ -1,0 +1,396 @@
+/* Shared layout styles */
+
+.container {
+    width: min(1200px, 100% - 2rem);
+    margin: 0 auto;
+}
+
+.site-header {
+    background: linear-gradient(135deg, #092b3c, #0d4b67);
+    color: white;
+    padding: 1rem 0.5rem;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: white;
+    text-decoration: none;
+}
+
+.brand-subtitle {
+    margin-top: 0.25rem;
+    color: #d7e7f2;
+    font-size: 0.95rem;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.user-pill {
+    background: rgba(255, 255, 255, 0.14);
+    color: #f1f9ff;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+}
+
+.main-nav {
+    background: #0f5f8b;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.main-nav a {
+    color: white;
+    font-weight: 600;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.main-nav a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-1px);
+}
+
+.main-content {
+    padding: 2rem 0;
+}
+
+.hero {
+    background: linear-gradient(180deg, rgba(9, 43, 60, 0.88), rgba(9, 43, 60, 0.65)), url("/static/img/house rent.avif") center/cover no-repeat;
+    color: white;
+    border-radius: 20px;
+    padding: 4rem 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.scrolling-text {
+    overflow: hidden;
+    white-space: nowrap;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.scrolling-text p {
+    display: inline-block;
+    padding: 0.75rem 0;
+    font-size: 1rem;
+    color: #f8f9fa;
+    animation: scroll-text 16s linear infinite;
+}
+
+@keyframes scroll-text {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+.hero h1 {
+    font-size: clamp(2.75rem, 4vw, 4.5rem);
+    margin-bottom: 1rem;
+    line-height: 1.05;
+}
+
+.hero p {
+    max-width: 760px;
+    margin: 0 auto 1.5rem;
+    color: #e3f2ff;
+    font-size: 1.05rem;
+}
+
+.hero-cta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+
+.section-heading {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    color: #092b3c;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 18px 36px rgba(15, 72, 107, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 45px rgba(15, 72, 107, 0.16);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 1.4rem;
+}
+
+.card-body h3 {
+    margin-bottom: 0.75rem;
+}
+
+.card-body p {
+    color: #5c6e7a;
+    margin-bottom: 1rem;
+}
+
+.section-panel {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 18px 36px rgba(15, 72, 107, 0.08);
+    margin-bottom: 2rem;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+}
+
+.feature-card {
+    padding: 1.4rem;
+    border-radius: 18px;
+    border: 1px solid #e7eff6;
+    background: linear-gradient(135deg, #f7fbff, #eef7ff);
+}
+
+.feature-card h3 {
+    margin-bottom: 0.75rem;
+    color: #0f4264;
+}
+
+.feature-card p {
+    color: #4f6674;
+}
+
+.form-container,
+.house-detail,
+.houses-table-wrapper,
+.form-wrapper {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 18px 36px rgba(15, 72, 107, 0.08);
+}
+
+.form-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.house-detail {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) 1.5fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.house-detail img {
+    border-radius: 20px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.house-info h3 {
+    margin-top: 1.2rem;
+}
+
+.house-info p {
+    color: #4a6575;
+}
+
+.houses-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+}
+
+.houses-table th,
+.houses-table td {
+    padding: 1rem 1rem;
+    text-align: left;
+}
+
+.houses-table thead {
+    background: linear-gradient(135deg, #092b3c, #0d4b67);
+    color: white;
+}
+
+.houses-table tbody tr {
+    border-bottom: 1px solid #e7eef4;
+}
+
+.houses-table tbody tr:hover {
+    background: #f7fbff;
+}
+
+.houses-table img {
+    width: 120px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.form-container form {
+    display: grid;
+    gap: 1rem;
+}
+
+.form-container label {
+    font-weight: 600;
+    color: #0f4264;
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border: 1px solid #cbd8e6;
+    border-radius: 14px;
+    font-size: 1rem;
+    background: #fbfdff;
+}
+
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+    outline: none;
+    border-color: #0d5a86;
+    box-shadow: 0 0 0 4px rgba(13, 90, 134, 0.08);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: #d7e7f2;
+}
+
+.site-footer {
+    background: #0d4b67;
+    padding: 2rem 0;
+}
+
+.flash-group {
+    margin-bottom: 1.5rem;
+}
+
+.alert {
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.alert-success { background: #dff3e8; color: #1a5f32; }
+.alert-error { background: #fbe6e8; color: #8a1d25; }
+.alert-info { background: #e8f3fd; color: #12527f; }
+.alert-warning { background: #fff4d9; color: #7e5a1f; }
+
+@media (max-width: 1024px) {
+    .house-detail {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-inner,
+    .footer-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero {
+        padding: 3rem 1.25rem;
+    }
+
+    .hero h1 {
+        font-size: 2.25rem;
+    }
+
+    .main-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-nav a {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .houses-table img {
+        width: 100px;
+        height: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header,
+    .main-content,
+    .site-footer {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    .hero {
+        padding: 2.5rem 1rem;
+    }
+
+    .hero h1 {
+        font-size: 1.95rem;
+    }
+
+    .section-heading {
+        font-size: 1.5rem;
+    }
+}

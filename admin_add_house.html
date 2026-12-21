@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Add House | HouseRent{% endblock %}
+
+{% block content %}
+<section class="form-wrapper section-panel">
+    <h2 class="section-heading">Add New House</h2>
+    <form action="{{ url_for('admin_add_house') }}" method="post" enctype="multipart/form-data">
+        <label>House Name</label>
+        <input type="text" name="name" required>
+
+        <label>Address</label>
+        <input type="text" name="address" required>
+
+        <label>Price</label>
+        <input type="text" name="price" required>
+
+        <label>Upload House Image</label>
+        <input type="file" name="image_file" accept="image/png, image/jpeg, image/jpg, image/gif">
+
+        <label>Or image path</label>
+        <input type="text" name="image" placeholder="img/house1.jpg">
+
+        <label>Details</label>
+        <textarea name="details" rows="5" placeholder="Add more information, rooms, amenities..."></textarea>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Add House</button>
+            <a href="{{ url_for('houses') }}" class="btn btn-secondary">Back to Houses</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

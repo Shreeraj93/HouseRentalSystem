@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Houses | HouseRent{% endblock %}
+
+{% block content %}
+<section class="section-panel">
+    <h2 class="section-heading">Available Houses</h2>
+    <div class="form-actions" style="margin-bottom: 1.5rem;">
+        <a href="{{ url_for('admin_add_house') }}" class="btn">Add New House</a>
+    </div>
+    <div class="houses-table-wrapper">
+        <table class="houses-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>House Name</th>
+                    <th>Address</th>
+                    <th>Price</th>
+                    <th>Details</th>
+                    <th>Booking</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for house in houses %}
+                <tr>
+                    <td>
+                        <img src="{{ url_for('static', filename=house['image']) }}" alt="{{ house['name'] }}">
+                    </td>
+                    <td>{{ house['name'] }}</td>
+                    <td>{{ house['address'] }}</td>
+                    <td>{{ house['price'] }}</td>
+                    <td>{{ house['details'] or 'No details available' }}</td>
+                    <td>
+                        <div class="form-actions">
+                            <a href="{{ url_for('house_detail', house_id=house['id']) }}" class="btn btn-secondary">View</a>
+                            <a href="{{ url_for('booking') }}?house={{ house['name'] }}" class="btn">Book</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

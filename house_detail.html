@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ house['name'] }} | HouseRent{% endblock %}
+
+{% block content %}
+<section class="section-panel house-detail">
+    <div>
+        <img src="{{ url_for('static', filename=house['image']) }}" alt="{{ house['name'] }}">
+    </div>
+    <div class="house-info">
+        <h2 class="section-heading">{{ house['name'] }}</h2>
+        <h3>Address</h3>
+        <p>{{ house['address'] }}</p>
+
+        <h3>Price</h3>
+        <p>{{ house['price'] }}</p>
+
+        <h3>Details</h3>
+        <p>{{ house['details'] or 'No additional details provided.' }}</p>
+
+        <div class="form-actions" style="margin-top: 1.5rem; gap: 1rem; align-items: center;">
+            <a href="{{ url_for('booking') }}?house={{ house['name'] }}" class="btn">Book This House</a>
+            <form action="{{ url_for('delete_house', house_id=house['id']) }}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this house?');">Delete</button>
+            </form>
+            <a href="{{ url_for('houses') }}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

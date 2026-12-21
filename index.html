@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | HouseRent{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="scrolling-text">
+        <p>See your dream house | Explore verified rentals | Book with confidence</p>
+    </div>
+    <h1>Find your perfect rental home</h1>
+    <p>Explore verified rental houses in prime locations, with smooth booking and trusted support.</p>
+    <div class="hero-cta">
+        <a href="{{ url_for('houses') }}" class="btn">Browse Houses</a>
+        <a href="{{ url_for('booking') }}" class="btn btn-secondary">Book a Visit</a>
+    </div>
+</section>
+
+<section class="section-panel">
+    <h2 class="section-heading">Why choose HouseRent?</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Fast booking</h3>
+            <p>Reserve the house you love with just a few clicks.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Trusted listings</h3>
+            <p>Every property is verified and presented clearly.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Dedicated support</h3>
+            <p>Need help? Our team is ready to assist with your booking.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section-panel">
+    <h2 class="section-heading">Featured houses</h2>
+    <div class="card-grid">
+        {% for house in houses %}
+        <div class="card">
+            <img src="{{ url_for('static', filename=house['image']) }}" alt="{{ house['name'] }}">
+            <div class="card-body">
+                <h3>{{ house['name'] }}</h3>
+                <p>{{ house['address'] }}</p>
+                <p><strong>{{ house['price'] }}</strong></p>
+                <div class="form-actions">
+                    <a href="{{ url_for('house_detail', house_id=house['id']) }}" class="btn btn-secondary">View Details</a>
+                    <a href="{{ url_for('booking') }}?house={{ house['name'] }}" class="btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p>No houses are available right now. Please check back later.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

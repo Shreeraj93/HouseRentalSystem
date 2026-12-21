@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | HouseRent{% endblock %}
+
+{% block content %}
+<section class="form-wrapper section-panel">
+    <h2 class="section-heading">Create Account</h2>
+    <form method="POST" action="{{ url_for('register') }}">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create password" required>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Create Account</button>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

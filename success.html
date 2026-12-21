@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Success | HouseRent{% endblock %}
+
+{% block content %}
+<section class="section-panel" style="text-align:center;">
+    <h2 class="section-heading">Booking Confirmed</h2>
+    <p>Your booking has been saved successfully.</p>
+    <div class="hero-cta">
+        <a href="{{ url_for('home') }}" class="btn">Go to Home</a>
+        <a href="{{ url_for('houses') }}" class="btn btn-secondary">Browse Houses</a>
+    </div>
+</section>
+{% endblock %}

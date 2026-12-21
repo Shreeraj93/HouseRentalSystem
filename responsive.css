@@ -1,0 +1,271 @@
+@media (max-width: 768px) {
+    header h2 {
+        font-size: 1.3rem;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    nav a {
+        padding: 0.7rem 1rem;
+        font-size: 0.95rem;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        width: 100%;
+    }
+
+    nav a:last-child {
+        border-bottom: none;
+    }
+
+    .hero {
+        height: 350px;
+        background-attachment: scroll;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+
+    .hero .btn {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .content {
+        margin: 2rem 1rem;
+        padding: 1.5rem;
+    }
+
+    .content h2 {
+        font-size: 1.5rem;
+    }
+
+    .content p {
+        font-size: 1rem;
+    }
+
+    .features {
+        margin: 2rem 1rem;
+        padding: 1.5rem;
+    }
+
+    .features ul {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .features li {
+        padding: 1rem;
+    }
+
+    .form-section {
+        margin: 1rem;
+        padding: 1rem;
+    }
+
+    .form-container {
+        padding: 1.5rem;
+    }
+
+    .form-container h2 {
+        font-size: 1.3rem;
+    }
+
+    .houses-table-wrapper {
+        padding: 1rem;
+    }
+
+    .houses-table {
+        width: 100%;
+    }
+
+    .houses-table th,
+    .houses-table td {
+        padding: 0.8rem 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .houses-table img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .btn {
+        padding: 0.7rem 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    label {
+        font-size: 0.9rem;
+    }
+
+    input,
+    select,
+    textarea {
+        padding: 0.7rem;
+        font-size: 0.95rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 1rem;
+    }
+
+    header h2 {
+        font-size: 1.1rem;
+    }
+
+    nav a {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .hero {
+        height: 250px;
+        background-attachment: scroll;
+    }
+
+    .hero h2 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .hero .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+
+    .content {
+        margin: 1rem;
+        padding: 1rem;
+    }
+
+    .content h2 {
+        font-size: 1.2rem;
+    }
+
+    .content p {
+        font-size: 0.95rem;
+    }
+
+    .features {
+        margin: 1rem;
+        padding: 1rem;
+    }
+
+    .features h2 {
+        font-size: 1.2rem;
+    }
+
+    .features ul {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .features li {
+        padding: 0.8rem;
+        font-size: 0.95rem;
+    }
+
+    .form-section {
+        margin: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .form-container {
+        padding: 1rem;
+    }
+
+    .form-container h2 {
+        font-size: 1.2rem;
+    }
+
+    .houses-table-wrapper {
+        padding: 0.5rem;
+    }
+
+    .houses-table th,
+    .houses-table td {
+        padding: 0.5rem 0.3rem;
+        font-size: 0.8rem;
+    }
+
+    .houses-table img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .btn,
+    .btn1 {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+        width: 100%;
+    }
+
+    label {
+        font-size: 0.85rem;
+    }
+
+    input,
+    select,
+    textarea {
+        padding: 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    footer {
+        padding: 1rem 0.5rem;
+    }
+
+    footer p {
+        font-size: 0.85rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    h3 {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+    .features ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .houses-table img {
+        width: 100px;
+        height: 100px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.95rem;
+    }
+}
